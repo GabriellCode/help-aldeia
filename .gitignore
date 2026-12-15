@@ -1,0 +1,42 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node / React (site)
+site/node_modules/
+site/dist/
+site/.vite/
+site/coverage/
+
+# Java / Spring Boot (backend)
+backend/target/
+backend/build/
+backend/.gradle/
+backend/*.log
+
+# Kotlin / Android / KMP (app)
+app/.gradle/
+app/build/
+app/*/build/
+app/local.properties
+app/.kotlin/
+app/iosApp/Pods/
+app/iosApp/build/
+
+# Docker volumes / local uploads
+uploads/
+*.log
+
+# Reference PDFs (heavy local documentation)
+*.pdf
+

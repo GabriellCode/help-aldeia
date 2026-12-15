@@ -1,0 +1,581 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--ha-font-sans);
+  background-color: var(--ha-cream-100);
+  color: var(--ha-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Container */
+.ha-container {
+  width: 100%;
+  max-width: var(--ha-max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Tipografia */
+.ha-page-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ha-text-primary);
+}
+
+.ha-section-title {
+  margin: 0 0 20px;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ha-text-primary);
+}
+
+/* Botões */
+.ha-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--ha-radius-pill);
+  padding: 12px 26px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
+}
+
+.ha-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 42, 26, 0.14);
+}
+
+.ha-btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 6px rgba(15, 42, 26, 0.1);
+}
+
+.ha-btn-primary {
+  background-color: var(--ha-forest-800);
+  color: var(--ha-white);
+}
+
+.ha-btn-primary:hover {
+  background-color: var(--ha-forest-700);
+}
+
+.ha-btn-gold {
+  background-color: var(--ha-gold-500);
+  color: var(--ha-forest-950);
+}
+
+.ha-btn-gold:hover {
+  background-color: var(--ha-gold-400);
+}
+
+.ha-btn-sand {
+  background-color: var(--ha-sand-200);
+  color: var(--ha-forest-950);
+}
+
+.ha-btn-sand:hover {
+  background-color: var(--ha-sand-300);
+}
+
+.ha-btn-sm {
+  padding: 9px 20px;
+  font-size: 0.875rem;
+}
+
+.ha-btn-xs {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+}
+
+/* Cartões */
+.ha-card {
+  background-color: var(--ha-white);
+  border-radius: var(--ha-radius-md);
+  border: 1px solid rgba(15, 42, 26, 0.04);
+  box-shadow: 0 2px 12px rgba(15, 42, 26, 0.04);
+  padding: 22px;
+  transition:
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.ha-card-hover:hover {
+  box-shadow: 0 14px 32px rgba(15, 42, 26, 0.09);
+  transform: translateY(-4px);
+  border-color: rgba(31, 77, 46, 0.12);
+}
+
+/* Badges */
+.ha-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--ha-radius-pill);
+  padding: 5px 15px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ha-badge-active {
+  background-color: var(--ha-sage-200);
+  color: var(--ha-forest-800);
+}
+
+.ha-badge-paused {
+  background-color: var(--ha-sand-200);
+  color: var(--ha-text-secondary);
+}
+
+/* Formulários */
+.ha-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.ha-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ha-text-primary);
+}
+
+.ha-input,
+.ha-textarea,
+.ha-select {
+  width: 100%;
+  border: 1px solid var(--ha-border);
+  border-radius: var(--ha-radius-sm);
+  background-color: var(--ha-white);
+  padding: 12px 15px;
+  font-size: 0.94rem;
+  color: var(--ha-text-primary);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ha-input::placeholder,
+.ha-textarea::placeholder {
+  color: var(--ha-text-muted);
+}
+
+.ha-input:focus,
+.ha-textarea:focus,
+.ha-select:focus {
+  border-color: var(--ha-forest-800);
+  box-shadow: 0 0 0 3px rgba(31, 77, 46, 0.12);
+}
+
+/* Barra de Busca Pílula */
+.ha-search-pill {
+  display: flex;
+  align-items: center;
+  background-color: var(--ha-white);
+  border-radius: var(--ha-radius-pill);
+  padding: 6px 6px 6px 22px;
+  gap: 12px;
+  max-width: 580px;
+  box-shadow: 0 10px 28px rgba(15, 42, 26, 0.14);
+  transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ha-search-pill:focus-within {
+  box-shadow: 0 14px 34px rgba(15, 42, 26, 0.22), 0 0 0 3px rgba(212, 176, 81, 0.28);
+  transform: translateY(-1px);
+}
+
+.ha-search-pill input {
+  border: none;
+  outline: none;
+  font-size: 0.94rem;
+  color: var(--ha-text-primary);
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+}
+
+.ha-search-divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--ha-border);
+  flex-shrink: 0;
+}
+
+/* Slider estilizado Help Aldeia */
+.ha-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--ha-sand-200);
+  outline: none;
+  accent-color: var(--ha-forest-800);
+}
+
+.ha-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ha-forest-800);
+  cursor: pointer;
+  border: 2px solid var(--ha-white);
+  box-shadow: 0 1px 4px rgba(15, 42, 26, 0.3);
+}
+
+/* Callout */
+.ha-callout {
+  background-color: var(--ha-sand-200);
+  color: var(--ha-text-secondary);
+  border-radius: var(--ha-radius-sm);
+  padding: 13px 16px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Layouts Específicos das Páginas (Responsivos)
+   ========================================================================== */
+
+/* Landing Hero Split 50/50 */
+.ha-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  background: radial-gradient(circle at 14% 18%, rgba(46, 106, 62, 0.55) 0%, transparent 55%), var(--ha-forest-800);
+  color: var(--ha-text-on-dark);
+  min-height: 460px;
+  overflow: hidden;
+}
+
+.ha-hero-content {
+  padding: 58px 48px 54px max(28px, calc((100vw - var(--ha-max-width)) / 2 + 28px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ha-hero-photo {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.ha-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Landing Faixa Como Funciona (Page 17) */
+.ha-how-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.ha-how-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(244, 241, 230, 0.16);
+}
+
+.ha-how-row:last-child {
+  border-bottom: 1px solid rgba(244, 241, 230, 0.16);
+}
+
+/* Landing Região Piloto */
+.ha-region-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 44px;
+  align-items: center;
+}
+
+/* Landing CTA Prestador (Split 45/55) */
+.ha-provider-cta-split {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  background-color: var(--ha-sand-200);
+}
+
+.ha-provider-cta-content {
+  padding: 56px max(28px, calc((100vw - var(--ha-max-width)) / 2 + 28px)) 56px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Auth Split 50/50 (Page 4) */
+.ha-auth-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.ha-auth-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  background-color: var(--ha-forest-800);
+  color: var(--ha-text-on-dark);
+}
+
+/* Client Home Banner (Page 6) */
+.ha-client-banner {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  background-color: var(--ha-forest-800);
+  color: var(--ha-text-on-dark);
+  min-height: 230px;
+}
+
+.ha-client-banner-content {
+  padding: 40px 36px 40px max(28px, calc((100vw - var(--ha-max-width)) / 2 + 28px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Busca com Sidebar (Page 7) */
+.ha-search-layout {
+  display: grid;
+  grid-template-columns: 286px 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
+/* Perfil do Prestador (Pages 8 & 9) */
+.ha-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 36px;
+  align-items: start;
+}
+
+.ha-reviews-grid {
+  display: grid;
+  grid-template-columns: 150px 240px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Chat (Page 11) */
+.ha-chat-layout {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 22px;
+  min-height: 580px;
+}
+
+/* Avaliação (Page 12) */
+.ha-review-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Dashboard Sidebar (Pages 13-16) */
+.ha-dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.ha-sidebar {
+  width: var(--ha-sidebar-width);
+  background-color: var(--ha-forest-950);
+  color: var(--ha-text-on-dark);
+  padding: 26px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.ha-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 30px;
+}
+
+.ha-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--ha-radius-sm);
+  color: rgba(244, 241, 230, 0.76);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition:
+    background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ha-sidebar-link:hover {
+  background-color: rgba(31, 77, 46, 0.65);
+  color: var(--ha-white);
+  transform: translateX(3px);
+}
+
+.ha-sidebar-link.active {
+  background-color: var(--ha-forest-800);
+  color: var(--ha-white);
+  font-weight: 700;
+}
+
+.ha-dashboard-main {
+  flex: 1;
+  padding: 36px 44px;
+  overflow-x: auto;
+}
+
+.ha-provider-overview-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.ha-provider-services-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Modal / Lightbox */
+.ha-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 42, 26, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.ha-modal-card {
+  background-color: var(--ha-white);
+  border-radius: var(--ha-radius-md);
+  max-width: 680px;
+  width: 100%;
+  padding: 28px;
+  box-shadow: var(--ha-shadow-lg);
+}
+
+/* Responsividade */
+@media (max-width: 980px) {
+  .ha-hero-split,
+  .ha-how-grid,
+  .ha-region-grid,
+  .ha-provider-cta-split,
+  .ha-auth-split,
+  .ha-client-banner,
+  .ha-search-layout,
+  .ha-profile-grid,
+  .ha-reviews-grid,
+  .ha-chat-layout,
+  .ha-review-layout,
+  .ha-provider-overview-grid,
+  .ha-provider-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ha-hero-content,
+  .ha-provider-cta-content,
+  .ha-client-banner-content {
+    padding: 36px 24px;
+  }
+
+  .ha-auth-right {
+    display: none;
+  }
+
+  .ha-dashboard {
+    flex-direction: column;
+  }
+
+  .ha-sidebar {
+    width: 100%;
+    padding: 18px 20px;
+  }
+
+  .ha-sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .ha-dashboard-main {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ha-container {
+    padding: 0 18px;
+  }
+
+  .ha-search-pill {
+    flex-direction: column;
+    border-radius: var(--ha-radius-md);
+    padding: 12px;
+    align-items: stretch;
+  }
+
+  .ha-search-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .ha-how-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
