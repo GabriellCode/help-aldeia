@@ -1,6 +1,7 @@
 package com.helpaldeia.api.domain.entity;
 
 import com.helpaldeia.api.domain.enums.AccountStatus;
+import com.helpaldeia.api.domain.enums.AuthProvider;
 import com.helpaldeia.api.domain.enums.UserRole;
 import jakarta.persistence.*;
 
@@ -38,6 +39,25 @@ public class User {
     @Column(name = "contact_verified", nullable = false)
     private boolean contactVerified = false;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "auth_provider", nullable = false, length = 20)
+    private AuthProvider authProvider = AuthProvider.LOCAL;
+
+    @Column(name = "provider_subject", length = 255)
+    private String providerSubject;
+
+    @Column(name = "last_login_at")
+    private Instant lastLoginAt;
+
+    @Column(name = "last_access_at")
+    private Instant lastAccessAt;
+
+    @Column(name = "login_count", nullable = false)
+    private int loginCount = 0;
+
+    @Column(name = "last_ip", length = 64)
+    private String lastIp;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 
@@ -59,6 +79,18 @@ public class User {
     public void setStatus(AccountStatus status) { this.status = status; }
     public boolean isContactVerified() { return contactVerified; }
     public void setContactVerified(boolean contactVerified) { this.contactVerified = contactVerified; }
+    public AuthProvider getAuthProvider() { return authProvider; }
+    public void setAuthProvider(AuthProvider authProvider) { this.authProvider = authProvider; }
+    public String getProviderSubject() { return providerSubject; }
+    public void setProviderSubject(String providerSubject) { this.providerSubject = providerSubject; }
+    public Instant getLastLoginAt() { return lastLoginAt; }
+    public void setLastLoginAt(Instant lastLoginAt) { this.lastLoginAt = lastLoginAt; }
+    public Instant getLastAccessAt() { return lastAccessAt; }
+    public void setLastAccessAt(Instant lastAccessAt) { this.lastAccessAt = lastAccessAt; }
+    public int getLoginCount() { return loginCount; }
+    public void setLoginCount(int loginCount) { this.loginCount = loginCount; }
+    public String getLastIp() { return lastIp; }
+    public void setLastIp(String lastIp) { this.lastIp = lastIp; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }

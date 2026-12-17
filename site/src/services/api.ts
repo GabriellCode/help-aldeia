@@ -1,5 +1,11 @@
 import {
+  AdminAccessLogItem,
+  AdminCreateUserPayload,
+  AdminOverview,
   AdminReport,
+  AdminSubscriptionRow,
+  AdminUpdateSubscriptionPayload,
+  AdminUpdateUserPayload,
   AdminUser,
   AuthUser,
   Category,
@@ -15,7 +21,8 @@ import {
   UserRole,
 } from '../types/domain';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/+$/, '');
+const API_ORIGIN = /^https?:\/\//i.test(API_BASE_URL) ? new URL(API_BASE_URL).origin : '';
 
 export interface ApiEnvelope<T> {
   success: boolean;
@@ -35,10 +42,14 @@ export function setStoredToken(token: string | null) {
 
 export function resolveMediaUrl(url: string | null | undefined): string | null {
   if (!url) return null;
-  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('/')) {
+  if (url.startsWith('http://') || url.startsWith('https://')) {
     return url;
   }
-  return `/${url}`;
+  const normalized = url.startsWith('/') ? url : `/${url}`;
+  if (API_ORIGIN && normalized.startsWith('/api/')) {
+    return `${API_ORIGIN}${normalized}`;
+  }
+  return normalized;
 }
 
 export function formatPrice(price: number | null | undefined, unit?: string | null): string {
@@ -101,14 +112,26 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<ApiE
 export const api = {
   // Auth
   register: (body: { name: string; email?: string; phone?: string; password: string; role?: UserRole }) =>
-    request<{ accessToken: string; user: AuthUser }>('/auth/register', {
+    request<{ accessToken: string; user: AuthUser; newUser?: boolean }>('/auth/register', {
       method: 'POST',
       body: JSON.stringify(body),
     }),
   login: (identifier: string, password: string) =>
-    request<{ accessToken: string; user: AuthUser }>('/auth/login', {
+    request<{ accessToken: string; user: AuthUser; newUser?: boolean }>('/auth/login', {
       method: 'POST',
       body: JSON.stringify({ identifier, password }),
+    }),
+  getSocialProviders: () =>
+    request<{
+      googleEnabled: boolean;
+      googleClientId: string | null;
+      appleEnabled: boolean;
+      appleClientId: string | null;
+    }>('/auth/social/providers'),
+  socialLogin: (body: { provider: 'GOOGLE' | 'APPLE'; idToken: string; name?: string; role?: UserRole }) =>
+    request<{ accessToken: string; user: AuthUser; newUser?: boolean }>('/auth/social', {
+      method: 'POST',
+      body: JSON.stringify(body),
     }),
   me: () => request<AuthUser>('/auth/me'),
   chooseRole: (role: UserRole) =>
@@ -251,7 +274,47 @@ export const api = {
     request<void>(`/provider/portfolio/${itemId}`, { method: 'DELETE' }),
   getMyReviews: () => request<ProviderDetail>('/provider/reviews'),
 
+  // Telemetria de acessos (leve, não bloqueante)
+  trackPageView: (path: string) =>
+    request<{ tracked: boolean }>('/analytics/pageview', {
+      method: 'POST',
+      body: JSON.stringify({ path }),
+    }),
+
   // Administração (Equipe Help)
+  adminOverview: () => request<AdminOverview>('/admin/overview'),
+  adminListSubscriptions: (params?: URLSearchParams) =>
+    request<AdminSubscriptionRow[]>(
+      params && params.toString() ? `/admin/subscriptions?${params.toString()}` : '/admin/subscriptions'
+    ),
+  adminUpdateSubscription: (userId: string, body: AdminUpdateSubscriptionPayload) =>
+    request<AdminSubscriptionRow>(`/admin/subscriptions/${userId}`, {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    }),
+  adminListAccessLogs: (params?: URLSearchParams) =>
+    request<AdminAccessLogItem[]>(
+      params && params.toString() ? `/admin/access-logs?${params.toString()}` : '/admin/access-logs'
+    ),
+  adminCreateUser: (body: AdminCreateUserPayload) =>
+    request<AdminSubscriptionRow>('/admin/users', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  adminUpdateUserRole: (userId: string, role: UserRole) =>
+    request<{ id: string; role: UserRole }>(`/admin/users/${userId}/role`, {
+      method: 'PATCH',
+      body: JSON.stringify({ role }),
+    }),
+  adminUpdateUser: (userId: string, body: AdminUpdateUserPayload) =>
+    request<AdminSubscriptionRow>(`/admin/users/${userId}`, {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    }),
+  adminDeleteUser: (userId: string) =>
+    request<{ id: string; deleted: boolean }>(`/admin/users/${userId}`, {
+      method: 'DELETE',
+    }),
   adminModerationSummary: () =>
     request<{
       openCount: number;

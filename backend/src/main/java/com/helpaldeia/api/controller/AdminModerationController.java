@@ -1,10 +1,12 @@
 package com.helpaldeia.api.controller;
 
 import com.helpaldeia.api.common.ApiResponse;
+import com.helpaldeia.api.common.BusinessRuleException;
 import com.helpaldeia.api.common.ResourceNotFoundException;
 import com.helpaldeia.api.domain.entity.Category;
 import com.helpaldeia.api.domain.entity.Report;
 import com.helpaldeia.api.domain.entity.User;
+import com.helpaldeia.api.domain.enums.AccountStatus;
 import com.helpaldeia.api.domain.enums.ReportStatus;
 import com.helpaldeia.api.dto.WorkflowDtos;
 import com.helpaldeia.api.repository.CategoryRepository;
@@ -12,6 +14,7 @@ import com.helpaldeia.api.repository.ReportRepository;
 import com.helpaldeia.api.repository.UserRepository;
 import com.helpaldeia.api.security.UserPrincipal;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,15 +31,18 @@ public class AdminModerationController {
     private final ReportRepository reportRepository;
     private final CategoryRepository categoryRepository;
     private final UserRepository userRepository;
+    private final String masterAdminEmail;
 
     public AdminModerationController(
             ReportRepository reportRepository,
             CategoryRepository categoryRepository,
-            UserRepository userRepository
+            UserRepository userRepository,
+            @Value("${app.admin.email:helpaldeiaadmin@gmail.com}") String masterAdminEmail
     ) {
         this.reportRepository = reportRepository;
         this.categoryRepository = categoryRepository;
         this.userRepository = userRepository;
+        this.masterAdminEmail = masterAdminEmail != null ? masterAdminEmail.trim().toLowerCase(Locale.ROOT) : "";
     }
 
     @GetMapping("/moderation/summary")
@@ -109,11 +115,19 @@ public class AdminModerationController {
     @PatchMapping("/users/{userId}/status")
     @Transactional
     public ApiResponse<Map<String, Object>> updateUserStatus(
+            @AuthenticationPrincipal UserPrincipal principal,
             @PathVariable UUID userId,
             @Valid @RequestBody WorkflowDtos.UpdateUserStatusRequest request
     ) {
+        if (principal.id().equals(userId) && request.status() != AccountStatus.ACTIVE) {
+            throw new BusinessRuleException("Você não pode suspender sua própria conta.");
+        }
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado."));
+        if (user.getEmail() != null && masterAdminEmail.equalsIgnoreCase(user.getEmail().trim())
+                && request.status() != AccountStatus.ACTIVE) {
+            throw new BusinessRuleException("O administrador principal não pode ser suspenso.");
+        }
         user.setStatus(request.status());
         user.setUpdatedAt(Instant.now());
         userRepository.save(user);

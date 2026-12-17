@@ -114,6 +114,70 @@ select {
   background-color: var(--ha-sand-300);
 }
 
+/* Botões de Autenticação Social (Google e Apple) */
+.ha-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 18px;
+  color: var(--ha-text-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.ha-auth-divider::before,
+.ha-auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--ha-border);
+}
+
+.ha-social-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ha-btn-social {
+  width: 100%;
+  padding: 13px 20px;
+  gap: 12px;
+  font-size: 0.93rem;
+  font-weight: 700;
+  border-radius: var(--ha-radius-pill);
+}
+
+.ha-btn-google {
+  background-color: var(--ha-white);
+  color: var(--ha-text-primary);
+  border: 1px solid var(--ha-border);
+  box-shadow: 0 1px 4px rgba(15, 42, 26, 0.05);
+}
+
+.ha-btn-google:hover {
+  background-color: var(--ha-cream-50);
+  border-color: var(--ha-sand-300);
+}
+
+.ha-btn-apple {
+  background-color: #111111;
+  color: var(--ha-white);
+  border: 1px solid #111111;
+}
+
+.ha-btn-apple:hover {
+  background-color: #242424;
+  border-color: #242424;
+}
+
+.ha-btn-social:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
+
 .ha-btn-sm {
   padding: 9px 20px;
   font-size: 0.875rem;
@@ -162,6 +226,116 @@ select {
 .ha-badge-paused {
   background-color: var(--ha-sand-200);
   color: var(--ha-text-secondary);
+}
+
+/* Badges semânticos do Painel Administrativo */
+.ha-badge-sub-active {
+  background-color: #dcefd8;
+  color: #165229;
+}
+
+.ha-badge-sub-overdue {
+  background-color: #fef0d5;
+  color: #9a5508;
+}
+
+.ha-badge-sub-canceled {
+  background-color: #fde2e1;
+  color: #9e2121;
+}
+
+.ha-badge-sub-inactive {
+  background-color: #e6e8ec;
+  color: #424b57;
+}
+
+.ha-badge-sub-none {
+  background-color: var(--ha-sand-200);
+  color: var(--ha-text-secondary);
+}
+
+.ha-admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.ha-admin-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.ha-admin-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.4fr) minmax(160px, 1fr) minmax(150px, 0.9fr) minmax(140px, 0.8fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ha-admin-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ha-admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--ha-border);
+  background-color: var(--ha-white);
+  color: var(--ha-text-primary);
+  border-radius: var(--ha-radius-pill);
+  padding: 8px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ha-admin-pill:hover {
+  border-color: var(--ha-forest-600);
+  transform: translateY(-1px);
+}
+
+.ha-admin-pill.active {
+  background-color: var(--ha-forest-800);
+  border-color: var(--ha-forest-800);
+  color: var(--ha-white);
+}
+
+.ha-admin-modal-wide {
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.ha-admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 1180px) {
+  .ha-admin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ha-admin-filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ha-admin-kpi-grid,
+  .ha-admin-two-col,
+  .ha-admin-filter-bar,
+  .ha-admin-form-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Formulários */

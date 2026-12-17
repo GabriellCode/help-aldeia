@@ -9,6 +9,12 @@ interface AuthContextValue {
   favorites: string[];
   login: (identifier: string, password: string) => Promise<AuthUser>;
   register: (payload: { name: string; email?: string; phone?: string; password: string; role?: UserRole }) => Promise<AuthUser>;
+  socialLogin: (payload: {
+    provider: 'GOOGLE' | 'APPLE';
+    idToken: string;
+    name?: string;
+    role?: UserRole;
+  }) => Promise<{ user: AuthUser; newUser: boolean }>;
   chooseRole: (role: UserRole) => Promise<AuthUser>;
   logout: () => void;
   refreshUser: () => Promise<void>;
@@ -86,6 +92,22 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return res.data.user;
   };
 
+  const socialLogin = async (payload: {
+    provider: 'GOOGLE' | 'APPLE';
+    idToken: string;
+    name?: string;
+    role?: UserRole;
+  }): Promise<{ user: AuthUser; newUser: boolean }> => {
+    const res = await api.socialLogin(payload);
+    setStoredToken(res.data.accessToken);
+    setUser(res.data.user);
+    await loadFavorites();
+    return {
+      user: res.data.user,
+      newUser: Boolean(res.data.newUser),
+    };
+  };
+
   const chooseRole = async (role: UserRole): Promise<AuthUser> => {
     const res = await api.chooseRole(role);
     setStoredToken(res.data.accessToken);
@@ -121,6 +143,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         favorites,
         login,
         register,
+        socialLogin,
         chooseRole,
         logout,
         refreshUser,

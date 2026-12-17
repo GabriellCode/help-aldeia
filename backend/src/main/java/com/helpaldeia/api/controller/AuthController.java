@@ -4,6 +4,7 @@ import com.helpaldeia.api.common.ApiResponse;
 import com.helpaldeia.api.dto.AuthDtos;
 import com.helpaldeia.api.security.UserPrincipal;
 import com.helpaldeia.api.service.AuthService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -21,13 +22,32 @@ public class AuthController {
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    public ApiResponse<AuthDtos.AuthResponse> register(@Valid @RequestBody AuthDtos.RegisterRequest request) {
-        return ApiResponse.ok("Conta criada com sucesso.", authService.register(request));
+    public ApiResponse<AuthDtos.AuthResponse> register(
+            @Valid @RequestBody AuthDtos.RegisterRequest request,
+            HttpServletRequest httpRequest
+    ) {
+        return ApiResponse.ok("Conta criada com sucesso.", authService.register(request, httpRequest));
     }
 
     @PostMapping("/login")
-    public ApiResponse<AuthDtos.AuthResponse> login(@Valid @RequestBody AuthDtos.LoginRequest request) {
-        return ApiResponse.ok("Autenticação realizada.", authService.login(request));
+    public ApiResponse<AuthDtos.AuthResponse> login(
+            @Valid @RequestBody AuthDtos.LoginRequest request,
+            HttpServletRequest httpRequest
+    ) {
+        return ApiResponse.ok("Autenticação realizada.", authService.login(request, httpRequest));
+    }
+
+    @GetMapping("/social/providers")
+    public ApiResponse<AuthDtos.SocialProvidersConfig> socialProviders() {
+        return ApiResponse.ok(authService.getSocialProvidersConfig());
+    }
+
+    @PostMapping("/social")
+    public ApiResponse<AuthDtos.AuthResponse> socialLogin(
+            @Valid @RequestBody AuthDtos.SocialAuthRequest request,
+            HttpServletRequest httpRequest
+    ) {
+        return ApiResponse.ok("Autenticação social realizada.", authService.socialLogin(request, httpRequest));
     }
 
     @GetMapping("/me")

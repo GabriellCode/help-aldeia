@@ -1,5 +1,6 @@
 package com.helpaldeia.api.dto;
 
+import com.helpaldeia.api.domain.enums.AuthProvider;
 import com.helpaldeia.api.domain.enums.UserRole;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -23,6 +24,20 @@ public final class AuthDtos {
             @NotBlank String password
     ) {}
 
+    public record SocialAuthRequest(
+            @NotNull AuthProvider provider,
+            @NotBlank String idToken,
+            String name,
+            UserRole role
+    ) {}
+
+    public record SocialProvidersConfig(
+            boolean googleEnabled,
+            String googleClientId,
+            boolean appleEnabled,
+            String appleClientId
+    ) {}
+
     public record ChooseRoleRequest(
             @NotNull UserRole role
     ) {}
@@ -40,6 +55,11 @@ public final class AuthDtos {
 
     public record AuthResponse(
             String accessToken,
-            UserInfo user
-    ) {}
+            UserInfo user,
+            boolean newUser
+    ) {
+        public AuthResponse(String accessToken, UserInfo user) {
+            this(accessToken, user, false);
+        }
+    }
 }

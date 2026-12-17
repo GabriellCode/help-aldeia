@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { api } from '../services/api';
 import { UserRole } from '../types/domain';
 import { WelcomePage } from '../pages/public/WelcomePage';
 import { AuthPage } from '../pages/public/AuthPage';
@@ -52,6 +53,9 @@ const AnimatedRoutes: React.FC = () => {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    api.trackPageView(location.pathname).catch(() => {
+      // telemetria silenciosa
+    });
   }, [location.pathname]);
 
   return (
@@ -79,11 +83,14 @@ const AnimatedRoutes: React.FC = () => {
         <Route path="/prestador/mensagens" element={<RequireAuth allowedRoles={['PROVIDER', 'ADMIN']}><ProviderMessagesPage /></RequireAuth>} />
         <Route path="/prestador/avaliacoes" element={<RequireAuth allowedRoles={['PROVIDER', 'ADMIN']}><ProviderReviewsPage /></RequireAuth>} />
 
-        {/* Equipe Help (Administração / Moderação) */}
-        <Route path="/admin" element={<RequireAuth allowedRoles={['ADMIN']}><AdminModerationPage section="denuncias" /></RequireAuth>} />
+        {/* Equipe Help (Administração, Assinaturas, Acessos e Moderação) */}
+        <Route path="/admin" element={<RequireAuth allowedRoles={['ADMIN']}><AdminModerationPage section="visao-geral" /></RequireAuth>} />
+        <Route path="/admin/assinaturas" element={<RequireAuth allowedRoles={['ADMIN']}><AdminModerationPage section="assinaturas" /></RequireAuth>} />
+        <Route path="/admin/acessos" element={<RequireAuth allowedRoles={['ADMIN']}><AdminModerationPage section="acessos" /></RequireAuth>} />
         <Route path="/admin/contas" element={<RequireAuth allowedRoles={['ADMIN']}><AdminModerationPage section="contas" /></RequireAuth>} />
+        <Route path="/admin/denuncias" element={<RequireAuth allowedRoles={['ADMIN']}><AdminModerationPage section="denuncias" /></RequireAuth>} />
         <Route path="/admin/categorias" element={<RequireAuth allowedRoles={['ADMIN']}><AdminModerationPage section="categorias" /></RequireAuth>} />
-        <Route path="/admin/conteudo" element={<RequireAuth allowedRoles={['ADMIN']}><AdminModerationPage section="conteudo" /></RequireAuth>} />
+        <Route path="/admin/conteudo" element={<RequireAuth allowedRoles={['ADMIN']}><AdminModerationPage section="denuncias" /></RequireAuth>} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

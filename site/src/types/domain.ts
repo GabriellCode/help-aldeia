@@ -190,3 +190,174 @@ export interface AdminUser {
   status: 'ACTIVE' | 'SUSPENDED' | 'DELETED';
   createdAt: string;
 }
+
+export type SubscriptionStatus = 'ACTIVE' | 'INACTIVE' | 'CANCELED' | 'OVERDUE' | 'NONE';
+
+export type PaymentMethod =
+  | 'NONE'
+  | 'PIX'
+  | 'CREDIT_CARD'
+  | 'DEBIT_CARD'
+  | 'BOLETO'
+  | 'BANK_TRANSFER'
+  | 'CASH';
+
+export type BillingCycle = 'NONE' | 'MONTHLY' | 'QUARTERLY' | 'SEMIANNUAL' | 'ANNUAL';
+
+export interface AdminOverview {
+  users: {
+    totalUsers: number;
+    totalProfiles: number;
+    clients: number;
+    providers: number;
+    admins: number;
+    activeAccounts: number;
+    suspendedAccounts: number;
+    publishedProviders: number;
+    newToday: number;
+    newLast7d: number;
+    newLast30d: number;
+  };
+  subscriptions: {
+    active: number;
+    inactive: number;
+    canceled: number;
+    overdue: number;
+    none: number;
+    monthlyRecurringRevenue: number;
+    overdueRevenue: number;
+    byPlan: Record<string, number>;
+    byPaymentMethod: Record<string, number>;
+  };
+  access: {
+    totalAccesses: number;
+    accessesToday: number;
+    accessesLast7d: number;
+    accessesLast30d: number;
+    loginsToday: number;
+    totalLogins: number;
+    activeUsersLast24h: number;
+    activeUsersLast7d: number;
+    dailySeries: Array<{ date: string; label: string; count: number }>;
+    byDevice: Record<string, number>;
+    topPages: Array<{ path: string; count: number }>;
+  };
+  platform: {
+    totalServices: number;
+    totalConversations: number;
+    totalMessages: number;
+    totalReviews: number;
+    averageRating: number;
+    openReports: number;
+    totalProfileViews: number;
+    totalContactClicks: number;
+  };
+  topLocations: Array<{ location: string; count: number }>;
+}
+
+export interface AdminSubscriptionRow {
+  userId: string;
+  profileId: string | null;
+  subscriptionId: string | null;
+  name: string;
+  displayName: string;
+  email: string | null;
+  phone: string | null;
+  role: UserRole;
+  accountStatus: 'ACTIVE' | 'SUSPENDED' | 'DELETED';
+  authProvider: 'LOCAL' | 'GOOGLE' | 'APPLE';
+  specialty: string | null;
+  published: boolean;
+  profileViews: number;
+  contactClicks: number;
+  city: string | null;
+  region: string | null;
+  serviceArea: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  subscriptionStatus: SubscriptionStatus;
+  planCode: string;
+  planName: string;
+  monthlyPrice: number;
+  billingCycle: BillingCycle;
+  paymentMethod: PaymentMethod;
+  billingLocation: string | null;
+  startedAt: string | null;
+  nextBillingAt: string | null;
+  lastPaymentAt: string | null;
+  canceledAt: string | null;
+  notes: string | null;
+  lastLoginAt: string | null;
+  lastAccessAt: string | null;
+  loginCount: number;
+  lastIp: string | null;
+  createdAt: string;
+  subscriptionUpdatedAt: string | null;
+  masterAdmin?: boolean;
+}
+
+export interface AdminAccessLogItem {
+  id: string;
+  userId: string | null;
+  userName: string | null;
+  userEmail: string | null;
+  userRole: string | null;
+  eventType: string;
+  path: string | null;
+  ipAddress: string | null;
+  userAgent: string | null;
+  deviceType: string;
+  locationHint: string | null;
+  details: string | null;
+  createdAt: string;
+}
+
+export interface AdminUpdateSubscriptionPayload {
+  status: SubscriptionStatus;
+  planCode?: string;
+  planName?: string;
+  monthlyPrice?: number;
+  billingCycle?: BillingCycle;
+  paymentMethod?: PaymentMethod;
+  billingLocation?: string;
+  providerCity?: string;
+  providerRegion?: string;
+  providerServiceArea?: string;
+  startedAt?: string | null;
+  nextBillingAt?: string | null;
+  lastPaymentAt?: string | null;
+  notes?: string;
+}
+
+export interface AdminCreateUserPayload {
+  name: string;
+  email: string;
+  phone?: string;
+  password: string;
+  role: UserRole;
+  city?: string;
+  region?: string;
+  serviceArea?: string;
+  specialty?: string;
+  subscriptionStatus?: SubscriptionStatus;
+  planCode?: string;
+  planName?: string;
+  monthlyPrice?: number;
+  billingCycle?: BillingCycle;
+  paymentMethod?: PaymentMethod;
+  billingLocation?: string;
+}
+
+export interface AdminUpdateUserPayload {
+  name: string;
+  email?: string;
+  phone?: string;
+  newPassword?: string;
+  role: UserRole;
+  accountStatus: 'ACTIVE' | 'SUSPENDED' | 'DELETED';
+  city?: string;
+  region?: string;
+  serviceArea?: string;
+  specialty?: string;
+  published?: boolean;
+}

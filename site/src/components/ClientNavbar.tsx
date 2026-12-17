@@ -68,7 +68,7 @@ export const ClientNavbar: React.FC = () => {
               <NavLink to="/mensagens" className={linkClass} style={linkStyle}>
                 Mensagens
               </NavLink>
-              {user?.role === 'PROVIDER' && (
+              {(user?.role === 'PROVIDER' || user?.role === 'ADMIN') && (
                 <NavLink to="/prestador" className={linkClass} style={linkStyle}>
                   Painel
                 </NavLink>

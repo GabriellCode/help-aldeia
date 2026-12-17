@@ -1,13 +1,13 @@
 server:
-  port: ${SERVER_PORT:8080}
+  port: ${PORT:${SERVER_PORT:8080}}
 
 spring:
   application:
     name: help-aldeia-api
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/help_aldeia}
-    username: ${SPRING_DATASOURCE_USERNAME:help_aldeia_user}
-    password: ${SPRING_DATASOURCE_PASSWORD:help_aldeia_dev_secret}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${PGHOST:localhost}:${PGPORT:5432}/${PGDATABASE:help_aldeia}}
+    username: ${SPRING_DATASOURCE_USERNAME:${PGUSER:help_aldeia_user}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${PGPASSWORD:help_aldeia_dev_secret}}
   jpa:
     open-in-view: false
     hibernate:
@@ -33,8 +33,11 @@ app:
   media:
     storage-dir: ${MEDIA_STORAGE_DIR:./uploads}
   admin:
-    email: ${APP_ADMIN_EMAIL:admin@helpaldeia.com.br}
-    password: ${APP_ADMIN_PASSWORD:HelpAldeia@2026}
+    email: ${APP_ADMIN_EMAIL:helpaldeiaadmin@gmail.com}
+    password: ${APP_ADMIN_PASSWORD:aldeiahelp2@26}
+  oauth:
+    google-client-id: ${GOOGLE_CLIENT_ID:}
+    apple-client-id: ${APPLE_CLIENT_ID:}
 
 springdoc:
   api-docs:
